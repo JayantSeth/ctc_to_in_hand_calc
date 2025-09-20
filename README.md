@@ -1,4 +1,4 @@
-# Welcome to Salary in hand calculator ( New Tax Regime )
+# Welcome to Salary in hand calculator ( New Tax Regime 2025-26 )
 
 ## Usage
 
