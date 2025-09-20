@@ -19,6 +19,7 @@ In hand Salary: 70764.15327623262
 3. 12% of basic deduction for PF
 4. Standard deduction of 75000
 5. Basic is 31.59% of Gross Income
+6. All of CTC is fixed and there are no variables (😆)
 
 * If these values are different for your use case, please feel free to modify the source code to suite your needs
 

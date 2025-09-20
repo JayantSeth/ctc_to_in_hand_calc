@@ -1,6 +1,14 @@
 import sys
 
 def calculate_tax(taxable_income: float, total_tax: float = 0) -> float:
+    """
+    Args:
+        taxable_income: float | income on which tax will be applied ( this is what is left after all the deductions are substracted such as NPS or PF etc)
+        total_tax: float | this is set to default 0 and must not be passed while calling this function
+
+    Returns:
+        total_tax: int | Total Tax that you need to pay to the government
+    """
     slab = 400000
     if taxable_income <= slab:
         return total_tax
@@ -44,6 +52,9 @@ def calculate_in_hand(ctc: int) -> int:
     14% of basic for NPS
 
     12% of basic for PF
+
+    Args:
+        ctc: int | Cost to company
     
     """    
     gross_income = .9495698 * ctc # considering 94.95% of CTC for gross income
