@@ -1,3 +1,4 @@
+import sys
 
 def calculate_tax(taxable_income: float, total_tax: float = 0) -> float:
     slab = 400000
@@ -34,11 +35,21 @@ def calculate_tax(taxable_income: float, total_tax: float = 0) -> float:
         taxable_income = taxable_income - slab
         return calculate_tax(taxable_income, total_tax)
 
+
 def calculate_in_hand(ctc: int) -> int:
-    gross_income = .9495698 * ctc
-    basic_in_year = .315932382 * gross_income
-    nps_in_year = .14 * basic_in_year
-    pf_in_year = .12 * basic_in_year
+    """
+    Calculates in hand salary ( month ) for a given CTC ( year )
+    I have made following assumptions to maximise tax savings:
+
+    14% of basic for NPS
+
+    12% of basic for PF
+    
+    """    
+    gross_income = .9495698 * ctc # considering 94.95% of CTC for gross income
+    basic_in_year = .315932382 * gross_income # considering 31.59% of gross income for basic
+    nps_in_year = .14 * basic_in_year # considering 14% of basic for NPS Contribution
+    pf_in_year = .12 * basic_in_year # considering 12% of basic for PF Contribution
     total_deduction = nps_in_year + pf_in_year 
     professional_tax = 200 * 12
     taxable_income = gross_income - total_deduction - professional_tax - 75000 # standard deduction
@@ -51,4 +62,6 @@ def calculate_in_hand(ctc: int) -> int:
     print(f"In hand Salary: {total_salary_in_month}")
 
 
-
+if __name__ == "__main__":
+    ctc = int(sys.argv[1])
+    calculate_in_hand(ctc)
