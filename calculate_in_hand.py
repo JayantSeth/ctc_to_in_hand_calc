@@ -68,7 +68,7 @@ def calculate_in_hand(ctc: int) -> int:
     total_in_hand_salary_in_year = gross_income - total_deduction - total_tax - professional_tax
     total_salary_in_month = total_in_hand_salary_in_year / 12
     total_pension_deduction_in_month = total_deduction / 12
-    print(f"Total Tax Deduction in a Month: {total_tax/12}")
+    print(f"Total tax in a month: {total_tax / 12}")
     print(f"Total Pension deduction: {total_pension_deduction_in_month}")
     print(f"In hand Salary: {total_salary_in_month}")
 
